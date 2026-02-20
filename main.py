@@ -3,7 +3,6 @@ from ttkbootstrap.constants import *
 import requests
 from tkinter import messagebox
 from PIL import Image, ImageTk
-import urllib.request
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -46,7 +45,7 @@ def get_weather_data():
 
             location_label.configure(text=f"{name}, {country}")
             temperature_label.configure(text=f"🌡 {temp:.1f}°C")
-            description_label.configure(text=f"{desc}")
+            description_label.configure(text=f"{desc.title()}")
 
     except requests.exceptions.RequestException as e:
         messagebox.showerror("Error", str(e))
